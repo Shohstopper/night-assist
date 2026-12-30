@@ -77,14 +77,14 @@
     <div class="video">
       <video controls preload="metadata" poster="assets/poster.jpg">
         <source src="assets/night-assist-demo.webm" type="video/webm">
-        Your browser can't play this video. You can download it from the assets folder in the repository.
+        Your browser cannot play this video. You can download it from the assets folder in the repository.
       </video>
     </div>
     <p class="cap">Prototype demo. It shows the build, the dashboard and each rule running, including the door switch as I open and close the door.</p>
 
     <h2>The problem</h2>
-    <p>I walk with crutches right now, so getting up at night is slow and a bit risky. Finding a light switch in the dark is hard. It is also difficult to use my hands while I'm on crutches, so a phone app or a switch doesn't work well for me.</p>
-    <p>I wanted a system that lights the path by itself and tells me if something goes wrong. If I get up and never come back, or I'm in the bathroom for too long, I want it to notice.</p>
+    <p>I walk with crutches right now, so getting up at night is slow and somewhat risky. Finding a light switch in the dark is hard, and it is difficult to use my hands while I am on crutches. A phone app or a switch does not work well for me.</p>
+    <p>I wanted a system that lights the path by itself and tells me when something goes wrong. If I get up and never come back, or I stay in the bathroom for too long, I want it to notice.</p>
 
     <div class="stats">
       <div class="stat"><b>2</b><span>ESP32 nodes</span></div>
@@ -94,11 +94,11 @@
     </div>
 
     <h2>What I built</h2>
-    <p>Night Assist has two nodes. The <b>bed node</b> has a PIR motion sensor pointed at the floor beside the bed, an LD2410C radar, a call button by the pillow, and two COB light strips driven through an L298N board. The <b>bathroom node</b> has a PIR sensor and a magnetic door switch.</p>
-    <p>The nodes only sense and switch. Home Assistant makes every decision. It runs inside VirtualBox on my Windows 11 laptop, and everything stays on my home network. Nothing goes to a cloud service.</p>
+    <p>Night Assist has two nodes. The <b>bed node</b> carries a PIR motion sensor pointed at the floor beside the bed, an LD2410C radar, a call button by the pillow, and two COB light strips driven through an L298N board. The <b>bathroom node</b> has a PIR sensor and a magnetic door switch.</p>
+    <p>The nodes only sense and switch, and Home Assistant makes every decision. It runs inside VirtualBox on my Windows 11 laptop, and everything stays on my home network. Nothing goes to a cloud service.</p>
 
     <h2>System design</h2>
-    <p>The full diagrams are in my System Design Sketch. Here they are in short.</p>
+    <p>The full diagrams are in my System Design Sketch. These are the same three, shown here in order.</p>
     <figure>
       <img src="assets/diag-000.png" alt="Network layout showing the router, the laptop running Home Assistant and the two ESP32 nodes">
       <figcaption><b>Network layout.</b> One home Wi-Fi network. Each node talks to Home Assistant over the encrypted ESPHome native API.</figcaption>
@@ -113,7 +113,7 @@
     </figure>
 
     <h2>How it works</h2>
-    <p>The rules only run inside the night window, which is 22:00 to 06:30 by default. Brightness, the light timer and every alert time are settings on the dashboard. I shortened them while filming.</p>
+    <p>The rules only run inside the night window, which is 22:00 to 06:30 by default. Brightness, the light timer and every alert time are settings on the dashboard, and I shortened them while filming.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>If</th><th>Then</th></tr></thead>
@@ -138,7 +138,7 @@
     </ul>
 
     <h2>Parts and cost</h2>
-    <p>Everything connects with screw terminals and plug-in connectors. These are the prices I actually paid online, after discounts and shipping.</p>
+    <p>Everything connects with screw terminals and plug-in connectors, so nothing was soldered. These are the prices I actually paid online, after discounts and shipping.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Part</th><th class="num">Paid (RM)</th></tr></thead>
@@ -180,10 +180,10 @@
 
     <h2>Reflection</h2>
     <div class="reflection" id="reflection">
-      <p>Looking at my Performance Metrics, Night Assist met all six objectives. The path lights come on when I leave the bed, the trips are counted, both alerts fire, the call button works and everything runs locally for RM158.84. Seeing every row say yes felt good, but my tests were short. I shortened the alert times for filming, so I haven't watched a full 15 minute bathroom alert run in real life yet.</p>
-      <p>The Lessons Learned taught me more than the results did. Out Of Bed wouldn't turn off after I got back into bed until I cut the bed PIR quiet time from 60 to 30 seconds. The bathroom PIR sat outside the door and couldn't tell if I was inside, so I made bathroom occupancy depend on the door switch only. I also updated add-ons by accident in the middle of testing, which could have broken everything right before filming.</p>
-      <p>If I did it again, I would run Home Assistant on a small dedicated computer, because a laptop has to stay awake all night. I would set up phone notifications first, since alerts only show on the dashboard right now and I would miss them at night. I would also use the radar for presence so lying still in bed is detected.</p>
-      <p>The main lesson is to build the simple version first and test it every night. Compared with the bed sensor project I started from, Night Assist does more, but it gave me more things to debug too. I think that was a fair trade.</p>
+      <p>Looking at my Performance Metrics, Night Assist met all six objectives. The path lights come on when I leave the bed, trips are counted, both alerts fire, the call button works, and everything runs locally for RM158.84. Seeing every row marked yes felt good, but my tests were short. I shortened the alert times for filming, so I have not yet watched a full 15 minute bathroom alert run in real life.</p>
+      <p>The Lessons Learned taught me more than the results did. Out Of Bed would not turn off after I got back into bed until I cut the bed PIR quiet time from 60 to 30 seconds. The bathroom PIR sat outside the door and could not tell whether I was inside, so I made bathroom occupancy depend on the door switch only. I also updated add-ons by accident in the middle of testing, which could have broken everything right before filming.</p>
+      <p>If I did it again, I would run Home Assistant on a small dedicated computer, because a laptop has to stay awake all night. I would set up phone notifications first, since alerts only show on the dashboard right now and I would miss them at night. I would also use the radar for presence so that lying still in bed is detected.</p>
+      <p>The main lesson is to build the simple version first and test it every night. Compared with the bed sensor project I started from, Night Assist does more, but it also gave me more to debug. I think that was a fair trade.</p>
     </div>
   </article>
 </main>
